@@ -1,0 +1,686 @@
+<!doctype html> 
+<html lang="id" data-bs-theme="light"> 
+<head> 
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <title>Bunga Nurlailla — Web Developer Portfolio</title> 
+    <meta name="description" content="Portofolio Bunga Nurlailla — Web Developer"> 
+    <!-- Inisialisasi Light/Dark Mode menyimpan dan membaca preferensi tema pengguna melalui LocalStorage. --> 
+    <script> 
+        (() => { 
+            const storedTheme = localStorage.getItem("portfolio-theme"); 
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches; 
+            const theme = storedTheme || (prefersDark ? "dark" : "light"); 
+            document.documentElement.setAttribute("data-bs-theme", theme); 
+        })(); 
+    </script>
+    <!-- Bootstrap 6.0.0-alpha.2 CSS CDN --> 
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous"> 
+    </head> 
+<body> 
+    <!-- Bootstrap 6.0.0-alpha.2 JS Bundle --> 
+
+   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" 
+        crossorigin="anonymous"></script> 
+    <!-- Awal Navbar --> 
+    <nav class="navbar lg:navbar-expand sticky-top bg-body border-bottom shadow-sm" aria-label="Navigasi utama"> 
+        <div class="container"> 
+            <a class="navbar-brand d-inline-flex align-items-center gap-3 fw-bold" href="#home"> 
+                <span>Bunga Nurlailla</span> 
+            </a> 
+ 
+            <div class="d-flex align-items-center gap-2 ms-auto lg:d-none"> 
+                <button class="btn-icon btn-outline theme-secondary" type="button" data-theme-toggle 
+                    aria-label="Ganti tema tampilan" title="Ganti Light / Dark Mode"> 
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" 
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" 
+                        stroke-linejoin="round" aria-hidden="true"> 
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> 
+                    </svg> 
+                    <svg class="icon-sun d-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" 
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" 
+                        stroke-linejoin="round" aria-hidden="true"> 
+                        <circle cx="12" cy="12" r="4" /> 
+                        <path 
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 
+4.93l-1.41 1.41" /> 
+                    </svg> 
+                </button> 
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" 
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Buka menu navigasi"> 
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span> 
+                </button> 
+            </div>  
+              <dialog class="drawer drawer-end" id="navbarNav" aria-labelledby="navbarNavLabel"> 
+                <div class="drawer-header border-bottom"> 
+                    <h5 class="drawer-title fw-semibold" id="navbarNavLabel">Menu</h5> 
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Tutup menu"></button> 
+                </div> 
+                <div class="drawer-body"> 
+                    <ul class="nav navbar-nav lg:ms-auto align-items-start lg:align-items-center gap-2"> 
+                        <li class="nav-item"> 
+                            <a class="nav-link active px-4 rounded-pill fg-primary bg-subtle-primary fw-semibold" aria-current="page" 
+href="#home">Home</a> 
+                        </li> 
+                        <li class="nav-item"> 
+                            <a class="nav-link px-4 rounded-pill fw-medium" href="#about">About</a> 
+                        </li> 
+                        <li class="nav-item"> 
+                            <a class="nav-link px-4 rounded-pill fw-medium" href="#projects">Projects</a> 
+                        </li> 
+                        <li class="nav-item"> 
+                            <a class="nav-link px-4 rounded-pill fw-medium" href="#contact">Contact</a> 
+                        </li> 
+                    </ul> 
+                    <button class="btn-icon btn-outline theme-secondary d-none lg:d-inline-flex ms-4" type="button" 
+                        data-theme-toggle aria-label="Ganti tema tampilan" title="Ganti Light / Dark Mode"> 
+                        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" 
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" 
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> 
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> 
+                        </svg> 
+                        <svg class="icon-sun d-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" 
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" 
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> 
+                            <circle cx="12" cy="12" r="4" /> 
+                            <path 
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 
+1.41M19.07 4.93l-1.41 1.41" /> 
+                        </svg> 
+                    </button> 
+                </div> 
+            </dialog> 
+        </div> 
+    </nav> 
+    <!-- Akhir Navbar --> 
+<main> 
+        <!-- Awal Hero --> 
+        <section id="home" class="py-10 lg:py-12"> 
+            <div class="container"> 
+                <div class="row align-items-center justify-content-between gy-7 gx-7"> 
+                    <div class="lg:col-6 text-center lg:text-start"> 
+                        <h1 class="fs-5xl fw-bold lh-1 mb-4"> 
+                            Bunga Nurlailla
+                        </h1> 
+                        <p class="fs-xl fw-medium fg-1 mb-4"> 
+                            UI/UX Design Learner
+                        </p> 
+                        <p class="fs-md fg-2 lh-lg mb-7"> 
+                            Mahasiswa Sistem Informasi yang sedang mendalami pengembangan web (Front-End Development). aktif mengasah kemampuan lewat proyek latihan dan tugas kuliah.
+                        </p> 
+                        <div class="d-flex flex-wrap justify-content-center lg:justify-content-start gap-3"> 
+                            <a href="#projects" class="btn btn-solid theme-primary btn-lg rounded-pill px-6"> 
+                                My Projects 
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" 
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+                                    stroke-linejoin="round" aria-hidden="true"> 
+                                    <path d="M5 12h14" /> 
+                                    <path d="m12 5 7 7-7 7" /> 
+                                </svg> 
+                            </a> 
+                            <a href="#contact" class="btn btn-outline theme-secondary btn-lg rounded-pill px-6"> 
+                                Contact Me 
+                            </a> 
+                        </div> 
+                    </div> 
+ 
+                    <div class="lg:col-5 order-first lg:order-last text-center"> 
+                        <div 
+                            class="d-inline-flex p-4 rounded-circle bg-subtle-primary bg-opacity-50 border border
+subtle-primary shadow-lg shadow-primary shadow-opacity-20"> 
+                            <div class="p-2 rounded-circle bg-body shadow-sm"> 
+                                <img src="img/1.jpg" alt="Foto profil Bagus Ali Akbar" width="260" height="260" 
+                                    class="rounded-circle ratio-1x1 object-fit-cover d-block img-fluid"> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+        </section> 
+        <!-- Akhir Hero --> 
+         <!-- Awal About --> 
+        <section id="about" class="bg-1 border-y py-11"> 
+            <div class="container"> 
+                <div class="row align-items-end justify-content-between gy-4 mb-9"> 
+                    <div class="lg:col-6"> 
+                        <p class="font-monospace text-uppercase fs-xs fg-primary fw-semibold mb-2"> 
+                            01 — About 
+                        </p> 
+                        <h2 class="fs-3xl fw-bold lh-sm mb-0"> 
+                            About Me 
+                        </h2> 
+                    </div> 
+                    <div class="lg:col-5"> 
+                        <p class="fg-2 lh-lg mb-0"> 
+                            Saya adalah mahasiswa Sistem Informasi yang sedang fokus membangun fondasi pengembangan web menggunakan HTML, CSS, dan JavaScript. Saat ini saya aktif melatih keterampilan koding dengan membuat berbagai proyek latihan sederhana.
+                        </p> 
+                    </div> 
+                </div> 
+ 
+                <div class="row g-6"> 
+                    <div class="md:col-4"> 
+                        <article class="card h-100 rounded-8 shadow-sm"> 
+                            <div class="card-body p-6"> 
+                                <div class="d-inline-flex align-items-center justify-content-center align-self-start 
+bg-subtle-primary fg-primary rounded-6 p-3 mb-3" 
+                                    aria-hidden="true"> 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" 
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" 
+                                        stroke-linejoin="round"> 
+                                        <rect width="18" height="18" x="3" y="3" rx="2" /> 
+                                        <path d="M3 9h18" /> 
+                                        <path d="M9 21V9" /> 
+                                    </svg> 
+                                </div> 
+                                <h3 class="fs-lg fw-semibold"> Web Structure</h3> 
+                                <p class="fg-2 fs-sm lh-lg"> 
+                                    Menyusun kerangka halaman web yang terstruktur dan mudah dibaca menggunakan HTML semantik serta pengaturan tata letak CSS dasar. 
+                                </p> 
+                            </div> 
+                        </article> 
+                    </div> 
+ 
+                    <div class="md:col-4"> 
+                        <article class="card h-100 rounded-8 shadow-sm"> 
+                            <div class="card-body p-6"> 
+                                <div class="d-inline-flex align-items-center justify-content-center align-self-start 
+bg-subtle-primary fg-primary rounded-6 p-3 mb-3" 
+                                    aria-hidden="true"> 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" 
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" 
+                                        stroke-linejoin="round">
+                                        <polyline points="16 18 22 12 16 6" />
+                                        <polyline points="8 6 2 12 8 18" />
+                                    </svg> 
+                                </div> 
+                                <h3 class="fs-lg fw-semibold">Interactive Basics </h3> 
+                                <p class="fg-2 fs-sm lh-lg"> 
+                                    Menambahkan fungsi interaktif sederhana pada halaman web agar website tidak sekadar statis, tetapi juga responsif terhadap aksi pengguna. 
+                                </p> 
+                            </div> 
+                        </article> 
+                    </div> 
+ 
+                    <div class="md:col-4"> 
+                        <article class="card h-100 rounded-8 shadow-sm"> 
+                            <div class="card-body p-6"> 
+                                <div class="d-inline-flex align-items-center justify-content-center align-self-start 
+bg-subtle-primary fg-primary rounded-6 p-3 mb-3" 
+                                    aria-hidden="true"> 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" 
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" 
+                                        stroke-linejoin="round"> 
+                                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /> 
+                                    </svg> 
+                                </div> 
+                                <h3 class="fs-lg fw-semibold">Continuous Learning</h3> 
+                                <p class="fg-2 fs-sm lh-lg"> 
+                                 Terus mengasah kemampuan pemecahan masalah dan memperbaiki kualitas tampilan web dari setiap proyek yang dikerjakan.
+                                </p> 
+                            </div> 
+                        </article> 
+                    </div> 
+                </div> 
+            </div> 
+        </section> 
+        <!-- Akhir About -->
+         <!-- Awal Projects --> 
+        <section id="projects" class="py-11"> 
+            <div class="container"> 
+                <div class="row align-items-end justify-content-between gy-4 mb-9"> 
+                    <div class="lg:col-6"> 
+                        <p class="font-monospace text-uppercase fs-xs fg-primary fw-semibold mb-2"> 
+                            02 — Projects 
+                        </p> 
+                        <h2 class="fs-3xl fw-bold lh-sm mb-0">My Projects</h2> 
+                    </div> 
+                    <div class="lg:col-5"> 
+                        <p class="fg-2 lh-lg mb-0"> 
+                            Kumpulan proyek latihan mandiri dan tugas kuliah di bidang desain UI/UX serta pengembangan web front-end menggunakan Figma, HTML, CSS, dan JavaScript
+                    </div> 
+                </div> 
+ 
+                <div class="row g-6"> 
+                    <!-- Project 1 (Featured Wide Card) --> 
+                    <div class="md:col-12 lg:col-8"> 
+                        <article class="card h-100 overflow-hidden rounded-8 shadow-sm"> 
+                            <div class="row g-0 h-100"> 
+                                <div class="lg:col-6"> 
+                                    <img src="img/projects/1.jpg" alt="Projects 1" 
+                                        class="w-100 h-100 ratio-16x9 object-fit-cover d-block"> 
+                                </div> 
+                                <div class="lg:col-6 d-flex"> 
+                                    <div class="card-body p-6 justify-content-center"> 
+                                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2"> 
+                                            <span class="badge badge-subtle theme-primary rounded-pill"> 
+                                                Featured 
+                                            </span> 
+                                            <span class="font-monospace fs-xs fg-3">01</span> 
+                                        </div> 
+                                        <h3 class="fs-lg fw-semibold">Ruang Aman & MeowCare — Kampus Sehat Web App</h3> 
+                                        <p class="fg-2 fs-sm lh-lg"> 
+                                           Aplikasi web interaktif bertema kesehatan fisik dan mental mahasiswa. Dilengkapi dengan fitur pemindaian nutrisi makanan berbasis gamifikasi, Untuk memantau kesehatan pengguna, pelacakan aktivitas harian, serta akses cepat ke ruang cerita yang supportif untuk menjaga kesehatan mental pengguna dan layanan rujukan kesehatan.
+                                        </p> 
+                                        <div class="d-flex flex-wrap gap-2 mt-auto pt-3"> 
+                                            <span 
+                                                class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">AI Studio</span>
+                                            <span 
+                                                class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">Prototyping</span> 
+                                            <span 
+                                                class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">UI/UX Design</span> 
+                                        </div> 
+                                    </div> 
+                                </div> 
+                            </div> 
+                        </article> 
+                    </div> 
+    <!-- Project 2 --> 
+                    <div class="md:col-6 lg:col-4"> 
+                        <article class="card h-100 overflow-hidden rounded-8 shadow-sm"> 
+                            <img src="img/projects/2.png" alt="Projects 2" 
+                                class="card-img-top ratio-16x9 object-fit-cover"> 
+                            <div class="card-body p-6"> 
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2"> 
+                                    <span class="badge badge-outline theme-secondary rounded-pill">Landing Page</span> 
+                                    <span class="font-monospace fs-xs fg-3">02</span> 
+                                </div> 
+                                <h3 class="fs-lg fw-semibold">MABIM Sistem Informasi — Landing Page UI
+ </h3> 
+                                <p class="fg-2 fs-sm lh-lg"> 
+                                    Merancang desain antarmuka landing page untuk kegiatan Masa Bimbingan (MABIM) Program Studi Sistem Informasi. Fokus pada tata letak informasi yang terstruktur, pemilihan kombinasi warna akademis yang modern, serta alur ajakan pendaftaran (call-to-action) yang jelas bagi mahasiswa baru.
+                                </p> 
+                                <div class="d-flex flex-wrap gap-2 mt-auto pt-3"> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">Figma</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">Wireframing</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">UI Design</span> 
+                                </div> 
+                            </div> 
+                        </article> 
+                    </div> 
+     <!-- Project 3 --> 
+                    <div class="md:col-6 lg:col-4"> 
+                        <article class="card h-100 overflow-hidden rounded-8 shadow-sm"> 
+                            <img src="img/projects/3.png" alt="Projects 3" 
+                                class="card-img-top ratio-16x9 object-fit-cover"> 
+                            <div class="card-body p-6"> 
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2"> 
+                                    <span class="badge badge-outline theme-secondary rounded-pill">Mini project</span> 
+                                    <span class="font-monospace fs-xs fg-3">03</span> 
+                                </div> 
+                                <h3 class="fs-lg fw-semibold">Project 3</h3> 
+                                <p class="fg-2 fs-sm lh-lg"> 
+                                   Website portofolio sederhana disertai buku menu untuk mengimplementasikan konsep UI/UX pada Tugas Ujian Tengah Semester.
+                                </p> 
+                                <div class="d-flex flex-wrap gap-2 mt-auto pt-3"> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">Prototyping</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">HTML & CSS</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">JavaScript</span> 
+                                </div> 
+                            </div> 
+                        </article> 
+                    </div>
+                     <!-- Project 4 --> 
+                    <div class="md:col-6 lg:col-4"> 
+                        <article class="card h-100 overflow-hidden rounded-8 shadow-sm"> 
+                            <img src="img/projects/4.png" alt="Projects 4" 
+                                class="card-img-top ratio-16x9 object-fit-cover"> 
+                            <div class="card-body p-6"> 
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2"> 
+                                    <span class="badge badge-outline theme-secondary rounded-pill">Practice Project</span> 
+                                    <span class="font-monospace fs-xs fg-3">04</span> 
+                                </div> 
+                                <h3 class="fs-lg fw-semibold">Daily To-Do List Web</h3> 
+                                <p class="fg-2 fs-sm lh-lg"> 
+                                    Web sederhana untuk mencatat daftar tugas, seperti menambah- Menghapus dan Menandai tugas yang telah selesai. 
+                                </p> 
+                                <div class="d-flex flex-wrap gap-2 mt-auto pt-3"> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">Mini Project</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">HTML & CSS</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">JavaScript</span> 
+                                </div> 
+                            </div> 
+                        </article> 
+                    </div> 
+    <!-- Project 5 --> 
+                    <div class="md:col-6 lg:col-4"> 
+                        <article class="card h-100 overflow-hidden rounded-8 shadow-sm"> 
+                            <img src="img/projects/5.png" alt="Projects 5" 
+                                class="card-img-top ratio-16x9 object-fit-cover"> 
+                            <div class="card-body p-6"> 
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2"> 
+                                    <span class="badge badge-outline theme-secondary rounded-pill">Practice Project</span> 
+                                    <span class="font-monospace fs-xs fg-3">05</span> 
+                                </div> 
+                                <h3 class="fs-lg fw-semibold">Project 5</h3> 
+                                <p class="fg-2 fs-sm lh-lg"> 
+                                    Implementasi desain antarmuka web sederhana menggunakan Tailwind CSS. 
+                                </p> 
+                                <div class="d-flex flex-wrap gap-2 mt-auto pt-3"> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">practice</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">Tailwind CSS</span> 
+                                    <span 
+                                        class="badge bg-1 fg-2 border rounded-pill font-monospace fw
+normal">HTML</span> 
+                                </div> 
+                            </div> 
+                        </article> 
+                    </div> 
+                </div> 
+            </div> 
+        </section> 
+        <!-- Akhir Projects --> 
+         <!-- Awal Contact --> 
+        <section id="contact" class="bg-1 border-top py-11"> 
+            <div class="container"> 
+                <div class="row gy-7 gx-7 align-items-start"> 
+                    <div class="lg:col-5"> 
+                        <p class="font-monospace text-uppercase fs-xs fg-primary fw-semibold mb-2"> 
+                            03 — Contact 
+                        </p> 
+                        <h2 class="fs-3xl fw-bold lh-sm mb-4">Contact Me</h2> 
+                        <p class="fg-2 lh-lg mb-7"> 
+                            Saya selalu terbuka untuk peluang belajar baru, proyek kolaborasi, maupun diskusi seputar desain UI/UX dan pengembangan web. Mari terhubung! 
+                        </p> 
+ 
+                        <div class="d-flex flex-column gap-4"> 
+                            <div class="card rounded-7 shadow-sm"> 
+                                <div class="card-body p-4 d-flex flex-row align-items-center gap-4"> 
+                                    <div class="d-inline-flex align-items-center justify-content-center bg-subtle
+primary fg-primary rounded-6 p-3" 
+                                        aria-hidden="true"> 
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" 
+                                            stroke-linecap="round" stroke-linejoin="round"> 
+                                            <rect width="20" height="16" x="2" y="4" rx="2" /> 
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> 
+                                        </svg> 
+                                    </div> 
+     <div> 
+                                        <div class="fs-xs fg-3">Email</div> 
+                                        <a href="mailto:bunganurlailla593@gmail.com" 
+                                            class="fw-semibold fs-sm text-decoration-none fg-body">bunganurlailla593@gmail.com</a> 
+                                    </div> 
+                                </div> 
+                            </div> 
+      <div class="card rounded-7 shadow-sm"> 
+                                <div class="card-body p-4 d-flex flex-row align-items-center gap-4"> 
+                                    <div class="d-inline-flex align-items-center justify-content-center bg-subtle
+primary fg-primary rounded-6 p-3" 
+                                        aria-hidden="true"> 
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" 
+                                            stroke-linecap="round" stroke-linejoin="round"> 
+                                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /> 
+                                            <circle cx="12" cy="10" r="3" /> 
+                                        </svg> 
+                                    </div> 
+                                    <div> 
+                                        <div class="fs-xs fg-3">Lokasi</div> 
+                                        <div class="fw-semibold fs-sm">Indonesia</div> 
+                                    </div> 
+                                </div> 
+                            </div> 
+                        </div> 
+                    </div> 
+ 
+                    <div class="lg:col-7"> 
+                        <div class="card rounded-9 shadow-sm"> 
+                            <div class="card-body p-6 md:p-8"> 
+                                <form id="contactForm" novalidate> 
+                                    <div class="row g-5"> 
+                                        <div class="md:col-6"> 
+                                            <label for="name" class="form-label fw-medium fs-sm">Nama Lengkap</label> 
+                                            <input type="text" class="form-control" id="name" 
+                                                placeholder="Masukan Nama Lengkap" required /> 
+                                        </div> 
+                                        <div class="md:col-6"> 
+                                            <label for="email" class="form-label fw-medium fs-sm">Email</label> 
+                                            <input type="email" class="form-control" id="email" 
+                                                placeholder="Masukan Email" required /> 
+                                        </div> 
+                                        <div class="col-12"> 
+                                            <label for="pesan" class="form-label fw-medium fs-sm">Pesan</label> 
+                                            <textarea class="form-control" id="pesan" rows="4" 
+                                                placeholder="Tuliskan pesan, ide kolaborasi, atau masukan untuk karya saya di sini.." 
+                                                required></textarea> 
+                                        </div> 
+                                        <div 
+                                            class="col-12 d-flex flex-wrap align-items-center justify-content-between 
+gap-4"> 
+                                            <span class="fs-xs fg-3">Terima kasih sudah berkunjung dan menyapa!</span> 
+                                            <button type="submit" class="btn btn-solid theme-primary rounded-pill px
+6"> 
+                                                Kirim 
+                                            </button> 
+                                        </div> 
+                                    </div> 
+ 
+                                    <div id="formFeedback" 
+                                        class="alert bg-subtle-success fg-emphasis-success border border-subtle-success 
+rounded-6 mt-5 mb-0 d-none" 
+                                        role="status" aria-live="polite"></div> 
+                                </form> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+        </section> 
+        <!-- Akhir Contact --> 
+    </main> 
+    <!-- Awal Footer --> 
+    <footer class="border-top bg-body py-7"> 
+        <div class="container"> 
+            <div class="d-flex flex-column md:flex-row align-items-center justify-content-between gap-4"> 
+                <p class="mb-0 fs-sm fg-2"> 
+                    Created with 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" 
+                        class="bi bi-balloon-heart-fill mx-1" viewBox="0 0 16 16" aria-hidden="true"> 
+                        <path fill="#e7008a" fill-rule="evenodd" 
+                            d="M8.49 10.92C19.412 3.382 11.28-2.387 8 .986 4.719-2.387-3.413 3.382 7.51 10.92l
+.234.468a.25.25 0 1 0 .448.224l.04-.08c.009.17.024.315.051.45.068.344.208.622.448 1.102l.013.028c.212.422.182.85.05 
+1.246-.135.402-.366.751-.534 1.003a.25.25 0 0 0 .416.278l.004-.007c.166-.248.431-.646.588-1.115.16-.479.212-1.051-.076
+1.629-.258-.515-.365-.732-.419-1.004a2 2 0 0 1-.037-.289l.008.017a.25.25 0 1 0 .448-.224l-.235-.468ZM6.726 1.269c
+1.167-.61-2.8-.142-3.454 1.135-.237.463-.36 1.08-.202 1.85.055.27.467.197.527-.071.285-1.256 1.177-2.462 2.989
+2.528.234-.008.348-.278.14-.386" /> 
+                    </svg> 
+                    by <a href="#home" class="fw-semibold fg-body text-decoration-none">Bunga Nurlailla</a> 
+                </p> 
+ 
+                <div class="d-flex align-items-center gap-5 fs-sm"> 
+                    <a href="#about" class="fg-2 text-decoration-none">About</a> 
+                    <a href="#projects" class="fg-2 text-decoration-none">Projects</a> 
+                    <a href="#contact" class="fg-2 text-decoration-none">Contact</a> 
+                    <a href="#home" class="fg-primary fw-medium text-decoration-none">Ke atas ↑</a> 
+                </div> 
+            </div> 
+        </div> 
+    </footer> 
+    <!-- Akhir Footer --> 
+
+    <!-- Tambahan untuk Light/Dark Mode, Drawer Auto-Close, Active Nav, Contact Form --> 
+    <script> 
+        // Light / Dark Mode 
+        const themeButtons = document.querySelectorAll("[data-theme-toggle]"); 
+        const syncThemeUI = (theme) => { 
+            const isDark = theme === "dark"; 
+            const nextLabel = isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"; 
+            themeButtons.forEach((btn) => { 
+                btn.setAttribute("aria-label", nextLabel); 
+                btn.setAttribute("title", nextLabel); 
+                btn.querySelector(".icon-moon")?.classList.toggle("d-none", isDark); 
+                btn.querySelector(".icon-sun")?.classList.toggle("d-none", !isDark); 
+            }); 
+        }; 
+ 
+        syncThemeUI(document.documentElement.getAttribute("data-bs-theme") || "light"); 
+ 
+        themeButtons.forEach((btn) => { 
+            btn.addEventListener("click", () => { 
+                const current = document.documentElement.getAttribute("data-bs-theme") || "light"; 
+                const next = current === "dark" ? "light" : "dark"; 
+                document.documentElement.setAttribute("data-bs-theme", next); 
+                localStorage.setItem("portfolio-theme", next); 
+                syncThemeUI(next); 
+            }); 
+        }); 
+ 
+        // 2. Tutup mobile drawer otomatis saat klik link navigasi 
+        const navDrawer = document.getElementById("navbarNav"); 
+        document.querySelectorAll("#navbarNav .nav-link").forEach((link) => { 
+            link.addEventListener("click", () => { 
+                if (navDrawer && navDrawer.open) { 
+                    const closeBtn = navDrawer.querySelector('[data-bs-dismiss="drawer"]'); 
+                    if (closeBtn) { 
+                        closeBtn.click(); 
+                    } else { 
+                        navDrawer.close(); 
+                    } 
+                } 
+            }); 
+        });
+        // 3. Highlight link navigasi sesuai section yang aktif saat scroll 
+        const sections = document.querySelectorAll("main section[id]"); 
+        const navLinks = document.querySelectorAll(".navbar .nav-link"); 
+        const setActiveNav = (activeId) => { 
+            navLinks.forEach((link) => { 
+                const isActive = link.getAttribute("href") === `#${activeId}`; 
+                link.classList.toggle("active", isActive); 
+                link.classList.toggle("fg-primary", isActive); 
+                link.classList.toggle("bg-subtle-primary", isActive); 
+                link.classList.toggle("fw-semibold", isActive); 
+                link.classList.toggle("fw-medium", !isActive); 
+                if (isActive) { 
+                    link.setAttribute("aria-current", "page"); 
+                } else { 
+                    link.removeAttribute("aria-current"); 
+                } 
+            }); 
+        }; 
+ 
+        if (sections.length && navLinks.length) { 
+            navLinks.forEach((link) => { 
+                link.addEventListener("click", () => { 
+                    const targetId = link.getAttribute("href")?.slice(1); 
+                    if (targetId) setActiveNav(targetId); 
+                }); 
+            }); 
+            if ("IntersectionObserver" in window) { 
+                const navObserver = new IntersectionObserver( 
+                    (entries) => { 
+                        entries.forEach((entry) => { 
+                            if (entry.isIntersecting) { 
+                                setActiveNav(entry.target.getAttribute("id")); 
+                            } 
+                        }); 
+                    }, 
+                    { rootMargin: "-25% 0px -55% 0px" } 
+                ); 
+                sections.forEach((sec) => navObserver.observe(sec)); 
+            } 
+ 
+            window.addEventListener( 
+                "scroll", 
+                () => { 
+                    if (window.scrollY < 80) { 
+                        setActiveNav(sections[0].getAttribute("id")); 
+                    } else if ( 
+                        window.innerHeight + window.scrollY >= 
+                        document.documentElement.scrollHeight - 40 
+                    ) { 
+                        setActiveNav(sections[sections.length - 1].getAttribute("id")); 
+                    } 
+                }, 
+                { passive: true } 
+            ); 
+        } 
+  
+ // 4. Umpan balik interaktif pada Form Kontak 
+        const contactForm = document.getElementById("contactForm"); 
+        const formFeedback = document.getElementById("formFeedback"); 
+        if (contactForm && formFeedback) { 
+            contactForm.addEventListener("submit", (event) => { 
+                event.preventDefault(); 
+                if (!contactForm.checkValidity()) { 
+                    contactForm.reportValidity(); 
+                    return; 
+                } 
+                const nama = document.getElementById("name").value.trim(); 
+                formFeedback.textContent = `Terima kasih, ${nama}! Pesan Anda telah tercatat dan siap 
+ditindaklanjuti.`; 
+                formFeedback.classList.remove("d-none"); 
+                contactForm.reset(); 
+            }); 
+        } 
+    </script>
+</body>
+</html>
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        
